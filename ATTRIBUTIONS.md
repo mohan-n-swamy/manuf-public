@@ -12,7 +12,7 @@
 | `ponytail` concepts | `skills/ponytail/` | `DietrichGebert/ponytail` (Copyright (c) 2026 DietrichGebert) | MIT | `THIRD_PARTY_LICENSES/MIT-NOTICES.md` |
 | Fraunces, Lora, Inter webfonts | `launch/video/assets/fonts/` | Google Fonts (SIL Open Font License 1.1) | OFL-1.1 | `THIRD_PARTY_LICENSES/OFL-1.1.txt` (full text) |
 | GSAP 3.12.5 runtime | `launch/video/assets/gsap.min.js` | GreenSock (`gsap.com/standard-license`) | GreenSock Standard License (**excluded from MIT grant**) | Header inside `gsap.min.js` |
-| Launch film score | `launch/video/compose_score.py` | Original pure-Python additive synthesis | MIT | `launch/MUSIC-LICENCE.md` |
+| Launch film score | `launch/video/assets/audio/score-industrial.mp3` | `"Industrial Cinematic"` — Kevin MacLeod (`incompetech.com`) | CC-BY 4.0 | `launch/MUSIC-LICENCE.md` |
 | Launch film illustrations | `launch/video/assets/illo/*.jpg` | AI-assisted editorial risograph illustrations using owner-locked mascot sheet (explicit consent; not photographs) | MIT (repo artwork) | `launch/MUSIC-LICENCE.md` |
 
 ## Book-Distilled Guides (Rights-Safe Scope)

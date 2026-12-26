@@ -1,7 +1,7 @@
 {
   "$schema": "https://hyperframes.dev/schema/config.json",
   "id": "manuf-launch-v2",
-  "title": "manuf v2.0 Launch Film — Editorial Cut (68s, 1080p)",
+  "title": "manuf v2.0 Launch Film — Editorial Cut (72s, 1080p)",
   "entry": "index.html",
   "width": 1920,
   "height": 1080,

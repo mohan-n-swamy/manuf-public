@@ -13,4 +13,5 @@ node_modules/
 .hyperframes/
 launch/video/assets/audio/*.wav
 launch/video/assets/audio/*.mp3
+!launch/video/assets/audio/score-industrial.mp3
 launch/video/manuf-launch.mp4

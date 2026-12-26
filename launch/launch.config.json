@@ -16,8 +16,8 @@
     "video_srt": "video/manuf-launch.srt"
   },
   "music_licence": {
-    "track": "Original 68s cinematic percussion and ambient score",
-    "source": "video/compose_score.py",
+    "track": "Industrial Cinematic — Kevin MacLeod (incompetech.com, CC-BY 4.0)",
+    "source": "video/assets/audio/score-industrial.mp3",
     "permitted_use": "royalty-free-verified",
     "file": "MUSIC-LICENCE.md"
   },

@@ -3,45 +3,45 @@
 Still shipping on vibes? Every serious build hits the same three traps.
 
 2
-00:00:06,800 --> 00:00:13,200
+00:00:06,800 --> 00:00:12,750
 Specs bloat. Steps pile up. Launch claims skip statistical proof.
 
 3
-00:00:13,800 --> 00:00:17,700
+00:00:13,250 --> 00:00:18,150
 manuf v2.0 — One 6-stage assembly line. Zero dependencies.
 
 4
-00:00:18,300 --> 00:00:24,700
+00:00:18,750 --> 00:00:26,600
 Six stages. Fourteen craft manuals. One command checks the line.
 
 5
-00:00:25,300 --> 00:00:28,200
+00:00:27,200 --> 00:00:30,200
 What & Why, How & Who, Build It, Iterate, Prove, Launch.
 
 6
-00:00:28,800 --> 00:00:34,200
+00:00:30,800 --> 00:00:38,850
 Cut bloat before you build. Delete steps. Kill checkbox theater.
 
 7
-00:00:34,800 --> 00:00:40,700
+00:00:39,500 --> 00:00:47,300
 Real gates catch forged receipts, stale trees, and unproved % claims.
 
 8
-00:00:41,300 --> 00:00:45,700
+00:00:48,000 --> 00:00:52,000
 Need just one check? Run --only security, ponytail, or dmaic.
 
 9
-00:00:46,300 --> 00:00:51,700
+00:00:52,650 --> 00:00:57,750
 The honest part: N_post = 0 today. Baseline pending. Zero fake %.
 
 10
-00:00:52,300 --> 00:00:56,200
+00:00:58,250 --> 00:01:00,800
 Ready for any human team or AI coding agent. MIT License.
 
 11
-00:00:56,700 --> 00:00:59,800
+00:01:01,250 --> 00:01:05,150
 PR/FAQ. cut.py. Rigor. qa-walk. dmaic-check. Gated Launch.
 
 12
-00:01:00,400 --> 00:01:07,500
+00:01:05,650 --> 00:01:11,600
 bash scripts/demo.sh — github.com/mohan-n-swamy/manuf-public

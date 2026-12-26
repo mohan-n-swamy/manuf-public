@@ -24,10 +24,10 @@
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
     ['#m1','#m2','#m3','#m4','#m5','#m6'].forEach((id, idx) => {
-      const t0 = idx * 0.58;
+      const t0 = idx * 0.725;
       tl.set(id, { opacity: 1 }, t0);
       tl.fromTo(id + ' h2', { scale: 1.12 }, { scale: 1.0, duration: 0.25, ease: 'expo.out' }, t0);
-      if (idx < 5) tl.set(id, { opacity: 0 }, t0 + 0.58);
+      if (idx < 5) tl.set(id, { opacity: 0 }, t0 + 0.725);
     });
     window.__timelines["s11-montage"] = tl;
   </script>

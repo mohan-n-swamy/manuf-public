@@ -18,7 +18,7 @@ Included:
 - 14 station craft manuals + GitHub Actions workflow
 - 5 zero-dependency CLI gates (manuf-line, cut, dmaic-check, qa-walk, launch-preflight)
 - Single-station polish mode (--only security, ponytail, dmaic, qa)
-- A4 PDF field guide + 68 s launch video and synced SRT subtitles
+- A4 PDF field guide + 72 s launch video and synced SRT subtitles
 
 Status note: External adopter outcomes are pilot — baseline pending (N_post = 0).
 No comparative percentage improvements are claimed until n >= 20 independent ships exist.
