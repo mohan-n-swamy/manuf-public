@@ -1,0 +1,56 @@
+{
+  "verdict": "FOLD",
+  "why": "The trimmed path fits caps, but the from-scratch model folds it into fewer places without dropping a harm or rewriting the domain model. Ship the folded path.",
+  "caps": [],
+  "arch": [],
+  "path": [
+    {
+      "id": "s1",
+      "name": "Select track T0..T4 and run manuf-line",
+      "kind": "click",
+      "tag": "delight",
+      "harm": "",
+      "harm_ref": "",
+      "before_delight": true,
+      "place": "terminal",
+      "arch": ""
+    },
+    {
+      "id": "s2",
+      "name": "Verify outputs with stage gates",
+      "kind": "click",
+      "tag": "done",
+      "harm": "",
+      "harm_ref": "",
+      "before_delight": false,
+      "place": "terminal",
+      "arch": ""
+    }
+  ],
+  "cuts": [
+    {
+      "id": "c2",
+      "name": "Draw extra screens before cutting",
+      "kind": "screen",
+      "tag": "edge",
+      "harm": "",
+      "harm_ref": "",
+      "before_delight": true,
+      "place": "figma",
+      "arch": "",
+      "reason": "edge"
+    },
+    {
+      "id": "c3",
+      "name": "Repeat manual review checklist",
+      "kind": "decision",
+      "tag": "super-edge",
+      "harm": "",
+      "harm_ref": "",
+      "before_delight": false,
+      "place": "sheet",
+      "arch": "",
+      "reason": "super-edge"
+    }
+  ]
+}

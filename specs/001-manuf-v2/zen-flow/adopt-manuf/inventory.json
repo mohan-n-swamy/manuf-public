@@ -1,0 +1,16 @@
+{
+  "job": "Adopt manuf on one real feature",
+  "delight": "Run one command and see the exact next stage gate",
+  "done": "All required stage gates pass or explicitly record PENDING baseline",
+  "current": [
+    {"id": "c1", "name": "Write ad-hoc PRD notes", "kind": "screen", "tag": "done", "harm": "", "before_delight": true, "place": "docs", "arch": ""},
+    {"id": "c2", "name": "Draw extra screens before cutting", "kind": "screen", "tag": "edge", "harm": "", "before_delight": true, "place": "figma", "arch": ""},
+    {"id": "c3", "name": "Repeat manual review checklist", "kind": "decision", "tag": "super-edge", "harm": "", "before_delight": false, "place": "sheet", "arch": ""},
+    {"id": "c4", "name": "Run manuf-line gate CLI", "kind": "click", "tag": "delight", "harm": "", "before_delight": true, "place": "terminal", "arch": ""},
+    {"id": "c5", "name": "Run dmaic-check and preflight", "kind": "click", "tag": "done", "harm": "", "before_delight": false, "place": "terminal", "arch": ""}
+  ],
+  "scratch": [
+    {"id": "s1", "name": "Select track T0..T4 and run manuf-line", "kind": "click", "tag": "delight", "harm": "", "before_delight": true, "place": "terminal", "arch": ""},
+    {"id": "s2", "name": "Verify outputs with stage gates", "kind": "click", "tag": "done", "harm": "", "before_delight": false, "place": "terminal", "arch": ""}
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What is manuf — A4 Guide</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #141413; background: #FAF9F6; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10.5pt; line-height: 1.48; }
+  .page { page-break-after: always; padding: 8px 4px; }
+  .page:last-child { page-break-after: auto; }
+  .keep { break-inside: avoid; page-break-inside: avoid; }
+  .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #D95A2B; font-weight: 700; }
+  h1 { font-size: 27pt; line-height: 1.1; margin: 8px 0 10px; letter-spacing: -0.025em; }
+  h2 { font-size: 13pt; margin: 12px 0 6px; border-bottom: 1.5px solid #E3E1DA; padding-bottom: 3px; }
+  p { margin-bottom: 7px; color: #2D2C29; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 20px; }
+  .kpi { background: #FFFFFF; border: 1.5px solid #E3E1DA; border-top: 3px solid #D95A2B; padding: 10px 12px; }
+  .kpi .v { font-size: 18pt; font-weight: 700; }
+  .kpi .l { font-size: 8pt; color: #5A5852; text-transform: uppercase; letter-spacing: 0.04em; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 9pt; background: #FFFFFF; }
+  th, td { border: 1px solid #DFDDD5; padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { background: #F1EFE9; font-weight: 700; }
+  .box { background: #FFFFFF; border: 1.5px solid #E3E1DA; padding: 12px 14px; margin: 10px 0; }
+  .code { background: #17191C; color: #EAE8E3; font-family: ui-monospace, Menlo, monospace; font-size: 8pt; padding: 8px 11px; border-radius: 3px; line-height: 1.45; white-space: pre; }
+  img { width: 100%; max-height: 76mm; object-fit: contain; background: #FAF9F6; border: 1px solid #DFDDD5; margin: 3px 0 6px; }
+  .note { border-left: 3px solid #D95A2B; padding: 8px 12px; background: #FBF4F1; font-size: 9.2pt; margin: 10px 0; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="eyebrow">manuf v2.0 &middot; Open-Source Field Guide &middot; MIT License</div>
+    <h1>What is manuf?</h1>
+    <p><strong>One portable 6-stage product assembly line</strong> for teams and AI coding agents. It turns an idea into a scoped plan, cuts unnecessary steps before screens are drawn, builds cleanly and securely, verifies click by click, tests statistical shifts honestly, and gates every launch claim.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">6</div><div class="l">Product Stages</div></div>
+      <div class="kpi"><div class="v">14</div><div class="l">Craft Manuals</div></div>
+      <div class="kpi"><div class="v">0</div><div class="l">Runtime Packages</div></div>
+      <div class="kpi"><div class="v">MIT</div><div class="l">Open License</div></div>
+    </div>
+    <h2>Live Today vs Deliberately Outside</h2>
+    <table>
+      <thead><tr><th>Included Today</th><th>Deliberately Outside</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>6-stage gate CLI (<code>manuf-line.py</code>) + 21 <code>--only</code> polish aliases</td><td>Cloud SaaS dashboard or login server</td><td>Stays zero-credential and forkable in any Git repo</td></tr>
+        <tr><td>Flow-step cutter (<code>cut.py</code>) &amp; click-QA runner (<code>qa-walk-runner.mjs</code>)</td><td>Mandatory vendor LLM SDK integration</td><td>Works with Claude Code, Codex, Cursor, Gemini CLI, or humans</td></tr>
+        <tr><td>Pure-stdlib statistical &amp; SPC proof (<code>dmaic-check.py</code>)</td><td>Claimed percentage lifts before adoption data</td><td><code>N_post = 0</code> at launch (<code>pilot &mdash; baseline pending</code>)</td></tr>
+        <tr><td>Launch preflight + Claim Gate + GitHub Actions CI</td><td>Autonomous public posting or email sending</td><td>Publishing and external emails stay human-approved</td></tr>
+      </tbody>
+    </table>
+    <h2>Why Not One Giant Checklist?</h2>
+    <p>A single dense document asks the reader to simultaneously add edge cases and cut steps. <code>manuf</code> separates the floor manager (<code>SKILL.md</code>) from 14 focused station manuals so each craft stays sharp and easy to upgrade without rewriting everything else.</p>
+    <div class="note"><strong>Best reason not to use manuf:</strong> overhead on tiny or throwaway work. For a 1&ndash;2 file typo or an afternoon prototype, use track <code>T0 Tiny</code> and skip Stages 1&ndash;6.</div>
+  </div>
+
+  <div class="page">
+    <div class="eyebrow">Architecture &amp; End-to-End Flow</div>
+    <div class="keep">
+      <h2>The 6-Stage Assembly Line</h2>
+      <img src="../docs/screens/overview.png" alt="manuf 6-stage overview">
+    </div>
+    <div class="keep">
+      <h2>Deterministic Self-Dogfood Gates</h2>
+      <img src="../docs/screens/workflow.png" alt="manuf CLI gates">
+    </div>
+    <div class="keep">
+      <h2>5-Minute Local Quickstart</h2>
+      <div class="code">git clone https://github.com/mohan-n-swamy/manuf-public.git
+cd manuf-public
+bash scripts/demo.sh
+python3 scripts/manuf-line.py . --only security
+node scripts/launch-preflight.mjs --dir launch --spec specs/001-manuf-v2</div>
+      <p style="margin-top:8px;"><strong>Stage 5 Honesty Note:</strong> At public release, zero external adopter projects have reported results (<code>N_post = 0</code>). All comparative outcome claims remain tagged <code>pilot &mdash; baseline pending</code> until <code>n &ge; 20</code> independent ships per arm pass <code>dmaic-check.py</code>.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>manuf — 6-Stage Product Assembly Line</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1440px; height: 900px; background: #FAF9F6; color: #141413; font-family: "Helvetica Neue", Arial, sans-serif; padding: 52px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+  .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #D95A2B; font-weight: 700; }
+  h1 { font-size: 50px; line-height: 1.08; letter-spacing: -0.03em; margin-top: 10px; font-weight: 700; }
+  .sub { font-size: 20px; color: #5A5852; margin-top: 14px; max-width: 980px; line-height: 1.4; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #E3E1DA; padding-bottom: 28px; }
+  .badges { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .badge { border: 1px solid #D8D5CC; background: #FFFFFF; padding: 6px 12px; border-radius: 4px; color: #141413; }
+  .badge.accent { border-color: #D95A2B; color: #D95A2B; font-weight: 700; }
+  .pipeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 32px; }
+  .stage { background: #FFFFFF; border: 1.5px solid #E3E1DA; border-top: 4px solid #141413; padding: 20px 18px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; }
+  .stage.s5 { border-top-color: #D95A2B; }
+  .num { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #5A5852; font-weight: 700; }
+  .stitle { font-size: 20px; font-weight: 700; margin-top: 8px; letter-spacing: -0.01em; line-height: 1.2; }
+  .sdesc { font-size: 14px; color: #3D3B37; margin-top: 12px; line-height: 1.45; }
+  .sgate { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #1E6B45; background: #F1F6F3; border: 1px solid #CFE0D6; padding: 6px 8px; border-radius: 3px; margin-top: 16px; }
+  .bottom { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; border-top: 1.5px solid #E3E1DA; padding-top: 24px; }
+  .panel { background: #FFFFFF; border: 1.5px solid #E3E1DA; padding: 20px 24px; }
+  .ptitle { font-family: ui-monospace, Menlo, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #5A5852; margin-bottom: 12px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 7px 6px; border-bottom: 1px solid #EFECE5; }
+  th { font-size: 12px; color: #5A5852; font-weight: 700; }
+  .term { background: #17191C; color: #EAE8E3; font-family: ui-monospace, Menlo, monospace; font-size: 13.5px; line-height: 1.65; padding: 18px 20px; border-radius: 4px; }
+  .dim { color: #8D8B84; }
+  .ok { color: #67C587; }
+  .or { color: #F08B64; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <div class="eyebrow">manuf v2.0 &middot; portable workflow &middot; zero runtime dependencies</div>
+      <h1>One 6-Stage Assembly Line<br>for People and AI Coding Agents</h1>
+      <p class="sub">Shape what matters, cut extra steps before design, build with Rigor + Ponytail + Security, verify click by click, test whether the metric actually shifted, and gate every launch claim.</p>
+    </div>
+    <div class="badges">
+      <div class="badge accent">MIT License &middot; Open Source</div>
+      <div class="badge">Python 3 stdlib + Node 20+</div>
+      <div class="badge">14 Craft Manuals &middot; 5 CLI Gates</div>
+      <div class="badge">GitHub Actions Ready</div>
+    </div>
+  </div>
+
+  <div class="pipeline">
+    <div class="stage">
+      <div><div class="num">STAGE 01</div><div class="stitle">What &amp; Why</div><div class="sdesc">Working Backwards PR/FAQ, Mom Test PRD, 6 one-way doors, locked baseline, and formal <code>plan.md</code>.</div></div>
+      <div class="sgate">Gate: .rigor.md + plan.md</div>
+    </div>
+    <div class="stage">
+      <div><div class="num">STAGE 02</div><div class="stitle">How &amp; Who</div><div class="sdesc">Cut or fold extra places pre-design, 2-round role walk, UX/tables/charts/alerts manuals.</div></div>
+      <div class="sgate">Gate: cut.py TRIM/FOLD</div>
+    </div>
+    <div class="stage">
+      <div><div class="num">STAGE 03</div><div class="stitle">Build It</div><div class="sdesc">Ponytail 7-rung ladder, expand-contract DB migrations, SRE burn-rate SLOs, ASVS 5.0 + STRIDE + DPDP.</div></div>
+      <div class="sgate">Gate: Rigor + Security</div>
+    </div>
+    <div class="stage">
+      <div><div class="num">STAGE 04</div><div class="stitle">Iterate &amp; Field</div><div class="sdesc">Role-by-role click-QA, negative RBAC, dark/light parity, blank-install, and Day-0 hypercare.</div></div>
+      <div class="sgate">Gate: qa-walk-runner.mjs</div>
+    </div>
+    <div class="stage s5">
+      <div><div class="num">STAGE 05</div><div class="stitle">DMAIC Proof</div><div class="sdesc">Welch t, Wilcoxon, Fisher exact, bootstrap 95% CI, P90 tail check, counter-metrics, frozen XmR SPC.</div></div>
+      <div class="sgate">Gate: n &ge; 20 IMPROVED</div>
+    </div>
+    <div class="stage">
+      <div><div class="num">STAGE 06</div><div class="stitle">Adoption &amp; Launch</div><div class="sdesc">Role manuals, A4 PDF guide, launch film + SRT, 600px DRAFT email, claim gate on Stage 5.</div></div>
+      <div class="sgate">Gate: launch-preflight.mjs</div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="panel">
+      <div class="ptitle">Right-Sized Tracks (Skip Ceremony on Small Edits)</div>
+      <table>
+        <thead><tr><th>Track</th><th>Scope</th><th>Stages Run</th></tr></thead>
+        <tbody>
+          <tr><td><strong>T0 Tiny</strong></td><td>1&ndash;2 files, no DB/API/auth/UI-flow</td><td>Direct edit + test</td></tr>
+          <tr><td><strong>T1 Refactor</strong></td><td>3+ files, existing feature</td><td>.rigor.md + S3 + S4</td></tr>
+          <tr><td><strong>T2 Backend</strong></td><td>New API, job, or migration</td><td>S1 + S3 + S4 (+ S5 if metric)</td></tr>
+          <tr><td><strong>T3 Slice</strong></td><td>1&ndash;5 screens or 1&ndash;2 jobs</td><td>S1 mini &rarr; S2 &rarr; S3 &rarr; S4 &rarr; S5 (&rarr; S6)</td></tr>
+          <tr><td><strong>T4 Greenfield</strong></td><td>New product / 2+ roles / 6+ screens</td><td><strong>Full S1 &rarr; S2 &rarr; S3 &rarr; S4 &rarr; S5 &rarr; S6</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="ptitle">5-Minute Zero-Credential Quickstart</div>
+      <div class="term">
+        <div><span class="dim">$</span> bash scripts/demo.sh</div>
+        <div><span class="ok">PASS</span> manuf-line.py --self-test</div>
+        <div><span class="ok">PASS</span> cut.py --self-test</div>
+        <div><span class="ok">PASS</span> dmaic-check.py --self-test (11 groups)</div>
+        <div><span class="ok">PASS</span> test_qa_walk.py (16 tests OK)</div>
+        <div><span class="ok">PASS</span> launch-preflight.mjs (24 passed, 0 failed)</div>
+        <div><span class="or">PENDING</span> specs/001-manuf-v2 Stage 5 (N_post = 0)</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

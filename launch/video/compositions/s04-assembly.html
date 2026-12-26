@@ -1,0 +1,43 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; font-weight: 400 800; font-style: normal; font-display: block; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: block; src: url("assets/fonts/lora-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Inter"; font-weight: 400 600; font-style: normal; font-display: block; src: url("assets/fonts/inter-latin-var.woff2") format("woff2"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fbf3e4; }
+    #s04-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s04-head { position: absolute; left: 96px; top: 68px; right: 96px; display: flex; justify-content: space-between; align-items: flex-end; z-index: 10; opacity: 0; }
+    #s04-h { font-family: "Fraunces", serif; font-weight: 700; font-size: 74px; color: #1a1715; letter-spacing: -0.025em; }
+    #s04-h span { color: #d95a2b; }
+    #s04-sub { font-family: "Lora", serif; font-size: 32px; color: #4e463e; padding-bottom: 10px; }
+    #s04-strip { position: absolute; left: 96px; right: 96px; bottom: 72px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; z-index: 10; }
+    .st-pill { background: #141210; color: #f6efe4; padding: 18px 20px; border-top: 4px solid #d95a2b; opacity: 0; }
+    .st-pill b { display: block; font-family: "Inter", sans-serif; font-size: 20px; color: #e8b796; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+    .st-pill span { display: block; font-family: "Fraunces", serif; font-size: 28px; font-weight: 700; line-height: 1.15; }
+  </style>
+  <div id="root" data-composition-id="s04-assembly" data-width="1920" data-height="1080">
+    <img id="s04-bg" src="assets/illo/s04-assembly.jpg" alt="" data-layout-ignore />
+    <div id="s04-head">
+      <div id="s04-h">Six stages. <span>Fourteen</span> manuals.</div>
+      <div id="s04-sub">One focused craft per workstation.</div>
+    </div>
+    <div id="s04-strip">
+      <div id="sp1" class="st-pill"><b>01</b><span>What &amp; Why</span></div>
+      <div id="sp2" class="st-pill"><b>02</b><span>How &amp; Who</span></div>
+      <div id="sp3" class="st-pill"><b>03</b><span>Build It</span></div>
+      <div id="sp4" class="st-pill"><b>04</b><span>Iterate &amp; Field</span></div>
+      <div id="sp5" class="st-pill"><b>05</b><span>DMAIC Proof</span></div>
+      <div id="sp6" class="st-pill"><b>06</b><span>Launch</span></div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s04-bg', { scale: 1.0 }, { scale: 1.03, duration: 7.0, ease: 'none' }, 0);
+    tl.fromTo('#s04-head', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.15);
+    ['#sp1','#sp2','#sp3','#sp4','#sp5','#sp6'].forEach((id, idx) => {
+      tl.fromTo(id, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 0.5 + idx * 0.92);
+    });
+    window.__timelines["s04-assembly"] = tl;
+  </script>
+</template>

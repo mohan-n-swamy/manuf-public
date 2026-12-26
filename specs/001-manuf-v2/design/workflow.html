@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>manuf — Self-Dogfood CLI Gates &amp; Honesty Checks</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1440px; height: 900px; background: #FAF9F6; color: #141413; font-family: "Helvetica Neue", Arial, sans-serif; padding: 52px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+  .eyebrow { font-family: ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #D95A2B; font-weight: 700; }
+  h1 { font-size: 42px; letter-spacing: -0.025em; margin-top: 8px; }
+  .header { border-bottom: 1.5px solid #E3E1DA; padding-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; margin-top: 26px; flex: 1; }
+  .card { background: #FFFFFF; border: 1.5px solid #E3E1DA; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .label { font-family: ui-monospace, Menlo, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #5A5852; font-weight: 700; }
+  .term { background: #17191C; color: #EAE8E3; font-family: ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.7; padding: 18px 20px; border-radius: 4px; flex: 1; }
+  .g { color: #67C587; } .y { color: #EAB308; } .r { color: #F87171; } .d { color: #8D8B84; } .c { color: #93C5FD; }
+  .item { border-left: 3px solid #D95A2B; padding: 10px 14px; background: #FAF9F6; }
+  .item h3 { font-size: 16px; margin-bottom: 4px; }
+  .item p { font-size: 13.5px; color: #4A4842; line-height: 1.4; }
+  .footer { border-top: 1.5px solid #E3E1DA; padding-top: 16px; display: flex; justify-content: space-between; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: #5A5852; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="eyebrow">Dogfooding manuf on itself &middot; deterministic gates</div>
+    <h1>Honest Status Over Checkbox Theater</h1>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Live CLI Gate Output &mdash; Stage 5 &amp; Single-Station Polish</div>
+      <div class="term">
+        <div><span class="d">$</span> python3 scripts/manuf-line.py . --only security</div>
+        <div><span class="c">Workstation:</span> Stage 3 (OWASP ASVS 5.0 / Top 10:2025 / STRIDE / DPDP)</div>
+        <div><span class="c">Checklist:</span>   Keep &middot; Fix (P0-P3) &middot; Cut &middot; Delight lift</div>
+        <div>  Stage 3 Build It (Rigor)  | <span class="g">READY</span>   | station-security.md</div>
+        <br>
+        <div><span class="d">$</span> python3 scripts/manuf-line.py specs/001-manuf-v2 --only dmaic</div>
+        <div>  Stage 5 DMAIC Proof       | <span class="y">PENDING</span> | baseline-and-proof.md (awaiting n &ge; 20)</div>
+        <br>
+        <div><span class="d">$</span> node scripts/launch-preflight.mjs --dir launch --spec specs/001-manuf-v2</div>
+        <div>  <span class="g">PASS</span> audience-url-hygiene(public)</div>
+        <div>  <span class="g">PASS</span> zero-dummy-or-secret-tokens</div>
+        <div>  <span class="g">PASS</span> stage5-claim-gate (no unproved % claims)</div>
+        <div>  <span class="g">PASS</span> team-eml-marked-draft (X-Status: DRAFT)</div>
+        <br>
+        <div><span class="d">$</span> python3 scripts/dmaic-check.py proportions \</div>
+        <div>    --pre-bad 3 --pre-n 30 --post-bad 24 --post-n 30 --better lower</div>
+        <div>  verdict=<span class="r">REGRESSED</span>  risk_diff=+0.70  fisher_exact_p=6e-08</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">What the Gates Catch Automatically</div>
+      <div class="item">
+        <h3>Forged &amp; Stale Receipts</h3>
+        <p>Blocks zero-byte receipts, wrong answer hashes, duplicate IDs, future timestamps, relabelled <code>REVIEW</code> rows, and files modified after test run.</p>
+      </div>
+      <div class="item">
+        <h3>Unproved Comparative Claims</h3>
+        <p>Scans PR/FAQ, guides, PDFs, SRTs, emails, and base64 <code>.eml</code> bodies. Rejects hero <code>%</code>, multiplier, or currency claims without a valid <code>IMPROVED</code> report or <code>pilot &mdash; baseline pending</code>.</p>
+      </div>
+      <div class="item">
+        <h3>Tail Risk &amp; False Significance</h3>
+        <p>Checks noise-aware P90 and counter-metric bootstrap CIs, exact Fisher probabilities, tie-corrected Wilcoxon paired tests, noncentral-t power, and frozen XmR limits.</p>
+      </div>
+      <div class="item">
+        <h3>Single-Station Polish Mode</h3>
+        <p>Load one craft manual and status (<code>--only security</code>, <code>ponytail</code>, <code>filtering</code>, <code>charts</code>, <code>reporting</code>, <code>dmaic</code>) on an existing app without rebuilding Stages 1&ndash;6.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Copy templates/github-actions-manuf-consumer.yml to run on every PR</span>
+    <span>Zero API keys &middot; Zero SaaS &middot; MIT License</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+X-Status: DRAFT
+From: maintainer@example.org
+To: team@example.org
+Subject: DRAFT: Introducing manuf v2.0 — Portable 6-Stage Product Assembly Line
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Draft announcement — DO NOT SEND without maintainer review.
+
+manuf v2.0 is ready for GitHub as an MIT-licensed, zero-dependency
+6-stage workflow for engineering teams and AI coding agents.
+
+Quickstart:
+  git clone https://github.com/mohan-n-swamy/manuf-public.git
+  cd manuf-public && bash scripts/demo.sh
+
+Included:
+- 14 station craft manuals + GitHub Actions workflow
+- 5 zero-dependency CLI gates (manuf-line, cut, dmaic-check, qa-walk, launch-preflight)
+- Single-station polish mode (--only security, ponytail, dmaic, qa)
+- A4 PDF field guide + 68 s launch video and synced SRT subtitles
+
+Status note: External adopter outcomes are pilot — baseline pending (N_post = 0).
+No comparative percentage improvements are claimed until n >= 20 independent ships exist.
+
+Repository: https://github.com/mohan-n-swamy/manuf-public

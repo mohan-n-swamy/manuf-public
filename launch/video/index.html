@@ -1,0 +1,61 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-cream","type":"color","label":"Editorial cream","default":"#fbf3e4"},
+    {"id":"color-ink","type":"color","label":"Editorial ink","default":"#1a1715"},
+    {"id":"color-dark","type":"color","label":"Charcoal ground","default":"#1b1918"},
+    {"id":"color-obsidian","type":"color","label":"Obsidian ground","default":"#0d0b0a"},
+    {"id":"color-accent","type":"color","label":"Coral vermilion","default":"#d95a2b"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>manuf v2.0 Launch Film — Editorial Cut (68s, 1080p)</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Fraunces"; font-weight: 400 800; font-style: normal; font-display: block; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: block; src: url("assets/fonts/lora-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Lora"; font-weight: 400 600; font-style: italic; font-display: block; src: url("assets/fonts/lora-italic-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400 600; font-style: normal; font-display: block; src: url("assets/fonts/inter-latin-var.woff2") format("woff2"); }
+      :root {
+        --color-cream: #fbf3e4;
+        --color-ink: #1a1715;
+        --color-dark: #1b1918;
+        --color-obsidian: #0d0b0a;
+        --color-accent: #d95a2b;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--color-obsidian); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--color-obsidian); }
+      #main-bg { position: absolute; inset: 0; background: var(--color-obsidian); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="68" data-width="1920" data-height="1080" data-fps="30">
+      <div id="main-bg" data-layout-ignore></div>
+
+      <div id="s01-open" class="clip" data-composition-id="s01-open" data-composition-src="compositions/s01-open.html" data-start="0" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s02-problem" class="clip" data-composition-id="s02-problem" data-composition-src="compositions/s02-problem.html" data-start="6.5" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s03-title" class="clip" data-composition-id="s03-title" data-composition-src="compositions/s03-title.html" data-start="13.5" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s04-assembly" class="clip" data-composition-id="s04-assembly" data-composition-src="compositions/s04-assembly.html" data-start="18" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s05-overview" class="clip" data-composition-id="s05-overview" data-composition-src="compositions/s05-overview.html" data-start="25" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s06-smash" class="clip" data-composition-id="s06-smash" data-composition-src="compositions/s06-smash.html" data-start="28.5" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s07-workflow" class="clip" data-composition-id="s07-workflow" data-composition-src="compositions/s07-workflow.html" data-start="34.5" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s08-polish" class="clip" data-composition-id="s08-polish" data-composition-src="compositions/s08-polish.html" data-start="41" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s09-honesty" class="clip" data-composition-id="s09-honesty" data-composition-src="compositions/s09-honesty.html" data-start="46" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s10-handover" class="clip" data-composition-id="s10-handover" data-composition-src="compositions/s10-handover.html" data-start="52" data-duration="4.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s11-montage" class="clip" data-composition-id="s11-montage" data-composition-src="compositions/s11-montage.html" data-start="56.5" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s12-close" class="clip" data-composition-id="s12-close" data-composition-src="compositions/s12-close.html" data-start="60" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <audio id="score" class="clip" src="assets/audio/score.mp3" data-start="0" data-duration="68" data-track-index="2" data-volume="0.96"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 68 });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

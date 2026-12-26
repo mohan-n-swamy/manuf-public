@@ -1,0 +1,25 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "manuf-public",
+  "description": "Portable 6-stage product assembly-line workflow with zero-dependency CLI gates for Rigor planning, flow cutting, OWASP/DPDP security, click-by-click QA, DMAIC statistical proof, and gated product launches.",
+  "codeRepository": "https://github.com/mohan-n-swamy/manuf-public",
+  "license": "https://opensource.org/licenses/MIT",
+  "programmingLanguage": ["Python", "JavaScript", "Bash"],
+  "llmsTxt": "llms.txt",
+  "llmsFullTxt": "llms-full.txt",
+  "searchQueries": [
+    "portable AI coding agent software delivery workflow",
+    "zero dependency Python DMAIC hypothesis testing CLI",
+    "GitHub Actions PR-FAQ and launch preflight gate",
+    "OWASP ASVS 5.0 security checklist for AI coding agents",
+    "SPC XmR control chart pure Python stdlib"
+  ],
+  "capabilities": [
+    "6-stage conveyor gate (manuf-line.py)",
+    "flow-step cutter (cut.py)",
+    "statistical DMAIC proof and SPC (dmaic-check.py)",
+    "declarative click-QA runner (qa-walk-runner.mjs)",
+    "launch pack hygiene and Stage 5 claim gate (launch-preflight.mjs)"
+  ]
+}

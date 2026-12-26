@@ -1,0 +1,15 @@
+{
+  "name": "manuf-public",
+  "description": "Portable 6-stage product assembly-line workflow and zero-dependency CLI gates for teams and AI coding agents.",
+  "version": "2.0.0",
+  "license": "MIT",
+  "entrypoint": "SKILL.md",
+  "quickstart": "bash scripts/demo.sh",
+  "capabilities": ["manuf-line", "cut", "dmaic-check", "qa-walk", "launch-preflight"],
+  "docs": {
+    "readme": "README.md",
+    "workflow": "WORKFLOW.md",
+    "llms": "llms.txt",
+    "llmsFull": "llms-full.txt"
+  }
+}

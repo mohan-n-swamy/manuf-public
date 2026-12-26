@@ -1,0 +1,15 @@
+{
+  "product": "manuf",
+  "version": "2.0.0",
+  "components": [
+    {"id": "C1", "path": "scripts/manuf-line.py", "tests": "python3 scripts/manuf-line.py --self-test"},
+    {"id": "C2", "path": "scripts/dmaic-check.py", "tests": "python3 scripts/dmaic-check.py --self-test"},
+    {"id": "C3", "path": "scripts/cut.py", "tests": "python3 scripts/cut.py --self-test"},
+    {"id": "C4", "path": "scripts/launch-preflight.mjs", "tests": "node scripts/launch-preflight.mjs --self-test"},
+    {"id": "C5", "path": "scripts/qa-walk-runner.mjs", "tests": "python3 scripts/test_qa_walk.py"}
+  ],
+  "ui_screens": [
+    {"id": "S1-overview", "mock": "design/overview.html", "rendered": "docs/screens/overview.png"},
+    {"id": "S2-workflow", "mock": "design/workflow.html", "rendered": "docs/screens/workflow.png"}
+  ]
+}

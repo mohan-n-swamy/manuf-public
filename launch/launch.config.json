@@ -1,0 +1,25 @@
+{
+  "product": "manuf-public",
+  "mode": "full",
+  "audience": "public",
+  "repo_root": "..",
+  "owner": "Maintainer",
+  "files": {
+    "prfaq": "PR-FAQ.md",
+    "manual": "HELP-MANUAL.md",
+    "admin_onboarding": "ADMIN-ONBOARDING.md",
+    "guide_html": "what-is-manuf.html",
+    "guide_pdf": "What-is-manuf.pdf",
+    "email_html": "team-rollout-email.html",
+    "email_draft_eml": "announce-draft.eml",
+    "video_web": "video/manuf-launch-web.mp4",
+    "video_srt": "video/manuf-launch.srt"
+  },
+  "music_licence": {
+    "track": "Original 68s cinematic percussion and ambient score",
+    "source": "video/compose_score.py",
+    "permitted_use": "royalty-free-verified",
+    "file": "MUSIC-LICENCE.md"
+  },
+  "allow_local_urls_in": []
+}

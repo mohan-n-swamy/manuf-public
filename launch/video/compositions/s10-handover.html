@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; font-weight: 400 800; font-style: normal; font-display: block; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: block; src: url("assets/fonts/lora-latin.woff2") format("woff2"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fbf3e4; }
+    #s10-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s10-copy { position: absolute; left: 108px; top: 230px; width: 790px; z-index: 10; }
+    #s10-k { font-family: "Lora", serif; font-size: 28px; font-weight: 600; color: #d95a2b; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0; }
+    #s10-h { font-family: "Fraunces", serif; font-weight: 700; font-size: 86px; line-height: 1.05; color: #1a1715; letter-spacing: -0.025em; margin-top: 16px; opacity: 0; }
+    #s10-s { font-family: "Lora", serif; font-size: 36px; line-height: 1.38; color: #4e463e; margin-top: 24px; opacity: 0; }
+    #s10-tags { display: flex; gap: 16px; margin-top: 34px; flex-wrap: wrap; opacity: 0; }
+    .tag { background: #141210; color: #f6efe4; font-family: "Lora", serif; font-size: 28px; padding: 10px 20px; }
+  </style>
+  <div id="root" data-composition-id="s10-handover" data-width="1920" data-height="1080">
+    <img id="s10-bg" src="assets/illo/s07-calm-handover.jpg" alt="" data-layout-ignore />
+    <div id="s10-copy">
+      <div id="s10-k">Built to share</div>
+      <div id="s10-h">Ready for any<br />team or AI agent.</div>
+      <div id="s10-s">Drop it into any repo. No API keys, no SaaS accounts, no lock-in.</div>
+      <div id="s10-tags">
+        <div class="tag">MIT License</div>
+        <div class="tag">GitHub Actions</div>
+        <div class="tag">llms.txt</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s10-bg', { scale: 1.0 }, { scale: 1.03, duration: 4.5, ease: 'none' }, 0);
+    tl.fromTo('#s10-k', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, 0.15);
+    tl.fromTo('#s10-h', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.3);
+    tl.fromTo('#s10-s', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.85);
+    tl.fromTo('#s10-tags', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 1.45);
+    window.__timelines["s10-handover"] = tl;
+  </script>
+</template>

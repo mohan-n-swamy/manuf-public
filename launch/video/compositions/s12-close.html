@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; font-weight: 400 800; font-style: normal; font-display: block; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: block; src: url("assets/fonts/lora-latin.woff2") format("woff2"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #111519; }
+    #s12-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s12-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,16,20,0.92) 0%, rgba(13,16,20,0.72) 52%, rgba(13,16,20,0.18) 80%); }
+    #s12-copy { position: absolute; left: 108px; top: 200px; width: 920px; z-index: 10; }
+    #s12-mark { width: 164px; height: auto; margin-bottom: 26px; opacity: 0; }
+    #s12-h { font-family: "Fraunces", serif; font-weight: 800; font-size: 98px; line-height: 1.03; color: #f6efe4; letter-spacing: -0.025em; opacity: 0; }
+    #s12-h span { color: #d95a2b; }
+    #s12-cmd { display: inline-block; margin-top: 34px; background: #1d2228; border: 2px solid #394048; border-left: 6px solid #d95a2b; padding: 20px 30px; font-family: ui-monospace, Menlo, monospace; font-size: 38px; color: #f6efe4; opacity: 0; }
+    #s12-url { font-family: "Lora", serif; font-size: 34px; color: #d5cfc4; margin-top: 28px; opacity: 0; }
+    #s12-meta { font-family: "Lora", serif; font-style: italic; font-size: 28px; color: #9c9387; margin-top: 14px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s12-close" data-width="1920" data-height="1080">
+    <img id="s12-bg" src="assets/illo/s01-open-desk.jpg" alt="" data-layout-ignore />
+    <div id="s12-scrim" data-layout-ignore></div>
+    <div id="s12-copy">
+      <img id="s12-mark" src="assets/brand/manuf-mark.svg" alt="" />
+      <div id="s12-h">Build honestly.<br />Ship <span>manuf</span>.</div>
+      <div id="s12-cmd">$ bash scripts/demo.sh</div>
+      <div id="s12-url">github.com/mohan-n-swamy/manuf-public</div>
+      <div id="s12-meta">MIT License · 6 Stages · 14 Craft Manuals · Zero Dependencies</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s12-bg', { scale: 1.05 }, { scale: 1.0, duration: 2.8, ease: 'power2.out' }, 0);
+    tl.fromTo('#s12-mark', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 0.1);
+    tl.fromTo('#s12-h', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.25);
+    tl.fromTo('#s12-cmd', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.75);
+    tl.fromTo('#s12-url', { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.15);
+    tl.fromTo('#s12-meta', { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.4);
+    // Clean static hold from 2.8s to 8.0s (5.2s readable tail hold!)
+    window.__timelines["s12-close"] = tl;
+  </script>
+</template>

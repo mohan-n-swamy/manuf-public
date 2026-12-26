@@ -1,0 +1,11 @@
+{
+  "product": "manuf",
+  "slice": ["f1-shape", "f2-check", "f3-audit", "f4-adopt"],
+  "roles": ["builder", "reviewer", "adopter"],
+  "flows": [
+    {"id": "f1-shape", "role": "builder", "stage": 1, "places": ["p1-classify"]},
+    {"id": "f2-check", "role": "builder", "stage": 3, "places": ["p2-gate", "p3-fix"]},
+    {"id": "f3-audit", "role": "reviewer", "stage": 4, "places": ["p2-gate"]},
+    {"id": "f4-adopt", "role": "adopter", "stage": 6, "places": ["p1-classify", "p2-gate"]}
+  ]
+}

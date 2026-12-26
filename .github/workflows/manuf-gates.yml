@@ -1,0 +1,75 @@
+name: manuf-gates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install media QA tools (ffmpeg + poppler)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg poppler-utils jq
+      - name: Verify install, uninstall safety, and doctor (isolated HOME)
+        run: |
+          TMPHOME="$(mktemp -d)"
+          mkdir -p "$TMPHOME/.claude/skills/spec"
+          echo "user-owned" > "$TMPHOME/.claude/skills/spec/SKILL.md"
+          HOME="$TMPHOME" MANUF_HOME="$TMPHOME/.local/share/manuf" ./install.sh --target claude
+          HOME="$TMPHOME" MANUF_HOME="$TMPHOME/.local/share/manuf" bash scripts/doctor.sh --target claude
+          python3 - "$TMPHOME/.claude/skills" <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path(sys.argv[1])
+          link_re = re.compile(r'\[[^\]]+\]\(([^)#\s]+)(?:#[^)]*)?\)')
+          dead = []
+          for p in sorted(root.rglob("*.md")):
+              for m in link_re.finditer(p.read_text(errors="replace")):
+                  tgt = m.group(1)
+                  if tgt.startswith(("http://", "https://", "mailto:", "file://", "/", "conversation://")):
+                      continue
+                  if not (p.parent / tgt).resolve().exists():
+                      dead.append((str(p.relative_to(root)), tgt))
+          assert not dead, f"Dead relative links in installed layout: {dead[:20]}"
+          print("LINK CHECK PASS (installed layout): 0 dead relative links")
+          PY
+          HOME="$TMPHOME" MANUF_HOME="$TMPHOME/.local/share/manuf" ./install.sh --target claude --uninstall
+          grep -q "user-owned" "$TMPHOME/.claude/skills/spec/SKILL.md"
+          mkdir -p /tmp/ci-manuf-install
+          ./install.sh --target project --dir /tmp/ci-manuf-install
+          PYTHONDONTWRITEBYTECODE=1 python3 -B /tmp/ci-manuf-install/.claude/skills/manuf/scripts/manuf-line.py --self-test
+          rm -rf "$TMPHOME" /tmp/ci-manuf-install
+      - name: Run all toolkit & bundled skill tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 scripts/manuf-line.py --self-test
+          python3 scripts/dmaic-check.py --self-test
+          python3 scripts/cut.py --self-test
+          python3 scripts/test_qa_walk.py
+          node scripts/launch-preflight.mjs --self-test
+          bash scripts/rigor-gate.sh --self-test
+          python3 skills/auteur/tests/test_learn_taste.py
+          python3 skills/director/tests/test_director_scripts.py
+          python3 skills/product-walk/tools/tests/test_walkrun.py
+      - name: Run launch preflight (fail on any video/PDF SKIP)
+        run: |
+          node scripts/launch-preflight.mjs --dir launch --spec specs/001-manuf-v2 --out /tmp/pf.json
+          python3 -c '
+          import json
+          d = json.load(open("/tmp/pf.json"))
+          bad = [s for s in d.get("skipped", []) if s["name"] in ("video-ffprobe", "pdf-text-scan")]
+          assert not bad, f"Unexpected skipped media checks: {bad}"
+          '
+      - name: Run Stage 5 DMAIC check (non-blocking while baseline is PENDING)
+        run: |
+          python3 scripts/manuf-line.py specs/001-manuf-v2 --only dmaic || echo "Stage 5 pending real post-adoption n>=20 data"

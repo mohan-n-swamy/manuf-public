@@ -1,0 +1,376 @@
+=== README.md ===
+
+# manuf — Portable 6-Stage Product Assembly Line
+
+`manuf` is a zero-dependency workflow for shipping better software with human teams or AI coding agents. It combines Working Backwards PR/FAQs, step cutting, Rigor planning, Ponytail simplicity, OWASP/DPDP security checklists, click-by-click QA, statistical DMAIC proof, and gated launch packs behind one CLI gate runner.
+
+![manuf 6-Stage Overview](docs/screens/overview.png)
+
+## 5-Minute Zero-Credential Quickstart
+
+Install `manuf` **and all 21 bundled sibling skills** (plus companion gate scripts) in one command:
+
+```bash
+git clone https://github.com/mohan-n-swamy/manuf-public.git
+cd manuf-public
+./install.sh --target claude --with-deps   # or: agents | codex | cursor | all | project --dir <path>
+bash scripts/doctor.sh --target claude
+bash scripts/demo.sh
+```
+
+No API keys, databases, or SaaS logins are required. Core CLI gates use Python 3.12+ stdlib and Node.js 20+ built-ins only. `--with-deps` checks Node 20+, installs available OS tools (`ffmpeg`, `poppler`, `jq`; `gitleaks` via Homebrew on macOS or optional binary release on Linux), and installs isolated Playwright + Chromium into `$MANUF_HOME/playwright` (auto-resolved by `qa-walk-runner.mjs`).
+
+## Bundled Skill Suite (22 Skills Installed Together)
+
+| Stage | Bundled Skills Included Under `skills/` |
+|---|---|
+| **Orchestrator** | `manuf` (root `SKILL.md`, 14 station manuals, CLI gates) |
+| **1. What & Why** | `pr-faq`, `faq`, `amazon-writing-rules`, `writing-style`, `lenses` |
+| **2. How & Who** | `zen-product-flow`, `five-step`, `product-walk`, `auteur` |
+| **3. Build It** | `spec`, `rigor`, `ponytail`, `stress-test`, `manuf-product-design`, `manuf-design-qa`, `manufacture`, `secret-scan` |
+| **4. Iterate & Field** | `manuf-qa`, `ship-verify` |
+| **5. DMAIC Proof** | Built-in `scripts/dmaic-check.py` + `references/station-dmaic-and-proof.md` |
+| **6. Adoption & Launch** | `product-launch`, `director` |
+
+Companion gate scripts (`rigor-gate.sh`, `rigor-run.py`, `walk-check.py`, `manuf-qa-stamp.sh`, `manuf-pack-validate.sh`) ship in `scripts/` (`walkmap.py` ships in `skills/product-walk/tools/`) and auto-resolve with zero environment variables. See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for third-party licence notices.
+
+## How the 6 Stages Work
+
+1. **What & Why:** Lock `prd.md`, `pr-faq.md`, baseline metrics, `plan.md`, and `.rigor.md` before writing code.
+2. **How & Who:** Cut or fold extra steps with `scripts/cut.py`, walk every role, and load focused UI/UX, table, chart, and reporting manuals.
+3. **Build It:** Apply the 7-rung Ponytail simplicity ladder, zero-downtime Postgres expand-contract migrations, Google SRE burn-rate SLOs, and OWASP ASVS 5.0 / Top 10:2025 / STRIDE / DPDP checklists.
+4. **Iterate & Field:** Run declarative click-by-click QA with `scripts/qa-walk-runner.mjs` (negative RBAC, blank install, dark/light parity) and Day-0 hypercare.
+5. **DMAIC Proof:** Test whether the metric actually shifted with `scripts/dmaic-check.py` (Welch t, paired t / Wilcoxon signed-rank, Mann-Whitney U, Fisher exact, bootstrap 95% CI, noise-aware P90 tail check, counter-metrics, frozen XmR SPC).
+6. **Adoption & Launch:** Ship role manuals, A4 PDF guide, launch video + SRT, and `DRAFT` announcement email gated by `scripts/launch-preflight.mjs` (comparative `%` claims require `verdict === "IMPROVED"` on `n >= 20` per arm or the exact caveat `pilot — baseline pending`).
+
+See [WORKFLOW.md](WORKFLOW.md) for the plain-English visual guide.
+
+![manuf Self-Dogfood CLI Gates](docs/screens/workflow.png)
+
+## Single-Station Polish Mode
+
+Load one focused craft manual for a human or agent on an existing repo without running Stages 1–6 (manual-only stations print `READY — no automated check ran`; they do not claim automated pass status):
+
+```bash
+python3 scripts/manuf-line.py . --only security
+python3 scripts/manuf-line.py . --only ponytail
+python3 scripts/manuf-line.py . --only dmaic
+```
+
+Supported aliases: `prfaq`, `prd`, `zen`, `walk`, `screen-design`, `ui-ux`, `filtering`, `charts`, `reporting`, `plan`, `rigor`, `ponytail`, `arch`, `eng`, `security`, `ops`, `tests`, `qa`, `dmaic`, `launch`, `adoption`. Output contract: `Keep · Fix (P0-P3) · Cut · Delight lift`.
+
+## Share With Your Team or CI
+
+- **GitHub Actions (Consumer Repos):** Copy `templates/github-actions-manuf-consumer.yml` into your repository (pinning a verified commit of `manuf-public`) to run Stage 1–6 gates against your own spec path. `.github/workflows/manuf-gates.yml` runs CI for `manuf-public` itself.
+- **AI Coding Agents:** Point Claude Code, Codex, Cursor, or Gemini CLI at [SKILL.md](SKILL.md) and [AGENTS.md](AGENTS.md).
+- **Environment Overrides:** Copy `.env.example` to `.env` only if you want to wire custom external hooks. All variables are optional.
+
+## Honest Baseline Notice
+
+`manuf` dogfoods its own Stage 5 rule. `N_post = 0` external public adopters exist at release, so [specs/001-manuf-v2/baseline-and-proof.md](specs/001-manuf-v2/baseline-and-proof.md) stays `PENDING` with zero claimed percentage improvements.
+
+## Launch Artifacts
+
+- [What is manuf (A4 PDF)](launch/What-is-manuf.pdf) & [HTML source](launch/what-is-manuf.html)
+- [Launch Video (1080p MP4)](launch/video/manuf-launch-web.mp4) & [Subtitles (SRT)](launch/video/manuf-launch.srt)
+- [Director's Treatment](launch/director/DIRECTOR-TREATMENT.md) & [Music Licence](launch/MUSIC-LICENCE.md)
+- [Quick-Start Manual](launch/HELP-MANUAL.md) & [Maintainer Onboarding](launch/ADMIN-ONBOARDING.md)
+- [AI Discovery Index](llms.txt) · [Full Corpus](llms-full.txt) · [AI README](AI-README.md) · [HLD](docs/HLD.md) · [LLD](docs/LLD.md)
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+
+=== AI-README.md ===
+
+---
+capabilities:
+  - One-command installer bundling all 22 skills and companion gate scripts (install.sh + doctor.sh)
+  - 6-stage product assembly-line gating (manuf-line.py)
+  - Flow-step compression before UI design (cut.py)
+  - Zero-dependency DMAIC statistical hypothesis testing and XmR SPC (dmaic-check.py)
+  - Declarative click-by-click QA runner (qa-walk-runner.mjs)
+  - Launch pack hygiene and Stage 5 claim-gate preflight (launch-preflight.mjs)
+when_to_use:
+  - Planning, building, verifying, or launching a non-trivial software feature or product
+  - Auditing one specific craft area on an existing codebase (--only <station>)
+  - Preventing unproved comparative percentage claims in PR/FAQs, guides, PDFs, or emails
+inputs_required:
+  - Python 3.12+ (stdlib only) and Node.js 20+ (built-in modules only)
+  - Optional .env overrides from .env.example (zero API keys required)
+quickstart:
+  - git clone https://github.com/mohan-n-swamy/manuf-public.git
+  - cd manuf-public && ./install.sh --target claude --with-deps
+  - bash scripts/demo.sh
+  - python3 scripts/manuf-line.py specs/001-manuf-v2
+---
+
+# AI-README — `manuf`
+
+<adaptation_playbook>
+1. Read `SKILL.md` to select track `T0` (skip ceremony) through `T4` (full 6-stage line).
+2. Before editing 3+ files on `T1`-`T4`, write `.rigor.md` (plus `plan.md` on `T2`-`T4`).
+3. Load only the station manual needed from `references/` instead of reading all 14 manuals at once.
+4. Run `python3 scripts/manuf-line.py . --only <station>` for single-station polish interventions.
+5. Run `python3 scripts/dmaic-check.py` for pre/post comparisons (`n >= 20` per arm required for `IMPROVED`).
+6. Run `node scripts/launch-preflight.mjs --dir launch --spec specs/<id>` before shipping docs or emails.
+7. Never claim comparative percentage gains unless `.qa/dmaic-report.json` shows `verdict === "IMPROVED"` or the sentence carries `pilot — baseline pending`.
+</adaptation_playbook>
+
+
+=== SKILL.md ===
+
+---
+name: manuf
+description: "Portable 6-stage product assembly-line workflow for shaping, walking, building (Rigor + Ponytail + Engineering + Security), field-verifying, DMAIC-proving, and launching software products or changes. Works with any AI coding agent or standalone CLI."
+---
+
+# manuf — Portable 6-Stage Product Assembly Line
+
+`manuf` sequences 21 bundled sibling skills (`skills/`), 14 station manuals (`references/`), companion gate helpers (`scripts/`), and deterministic CLI gates across six product stages ([`WORKFLOW.md`](WORKFLOW.md), [`scripts/manuf-line.py`](scripts/manuf-line.py)). Install the entire suite in one command: `./install.sh --target claude --with-deps` (or `agents | codex | cursor | all | project --dir <path>`).
+
+**Formal Plan Mode (before editing code on `T1`–`T4`):**
+Write `plan.md` (no `[NEEDS CLARIFICATION]`, exact file allowlist) on `T2`–`T4`, and `.rigor.md` (objective, flawless checks, must-not table) on `T1`–`T4`. Validate before building; stop on any unapproved scope expansion.
+
+## Track & Skip Matrix
+
+| Track | When to use | Stages Run | Skipped |
+|---|---|---|---|
+| **T0 Tiny** | 1–2 files, no DB/API/auth/route/UI-flow change | Direct edit + test | Stages 1–6 |
+| **T1 Refactor** | 3+ files in existing feature, no new screens | `.rigor.md` + Stage 3 + Stage 4 | Stages 1–2, `specs/` |
+| **T2 Backend** | New API, job, or migration (`ui_screens: []`) | Stage 1 + 3 + 4 (+ Stage 5 if metric) | `cut.py`, UI manuals |
+| **T3 Slice** | 1–5 screens or 1–2 jobs in existing app | Stage 1 (mini PR/FAQ) → 2 → 3 → 4 → 5 (→ 6) | Full-product re-walk |
+| **T4 Greenfield** | New product or 2+ roles or 6+ screens | **Full Stages 1 → 2 → 3 → 4 → 5 → 6** | Nothing |
+
+## The 6 Stages & Craft Manuals
+
+| Stage | Goal | Manual(s) & Executable Gate |
+|---|---|---|
+| **1. What & Why** | Customer promise, PRD, baseline, plan lock | [`references/station-prfaq.md`](references/station-prfaq.md), [`references/station-prd.md`](references/station-prd.md), baseline in [`references/station-dmaic-and-proof.md`](references/station-dmaic-and-proof.md) |
+| **2. How & Who** | Cut excess steps, walk roles, design UX/tables/charts/alerts | [`references/shape-and-cobuild.md`](references/shape-and-cobuild.md) (`scripts/cut.py`), [`references/station-screen-design.md`](references/station-screen-design.md), [`references/station-ui-ux-craft.md`](references/station-ui-ux-craft.md), [`references/station-filtering-and-tables.md`](references/station-filtering-and-tables.md), [`references/station-graphics-and-charts.md`](references/station-graphics-and-charts.md), [`references/station-reporting-and-alerts.md`](references/station-reporting-and-alerts.md) |
+| **3. Build It** | Architecture, Ponytail simplicity, DB/ops, security | [`references/station-architecture-and-ponytail.md`](references/station-architecture-and-ponytail.md), [`references/station-eng-data-and-ops.md`](references/station-eng-data-and-ops.md), [`references/station-security.md`](references/station-security.md), [`references/build-and-gates.md`](references/build-and-gates.md) |
+| **4. Iterate & Field** | Click-by-click QA, pilot rollout, hypercare | [`references/station-click-qa.md`](references/station-click-qa.md) (`scripts/qa-walk-init.py`, `scripts/qa-walk-runner.mjs`) |
+| **5. DMAIC Proof** | Did the metric shift statistically vs baseline? | [`references/station-dmaic-and-proof.md`](references/station-dmaic-and-proof.md) (`scripts/dmaic-check.py` → `.qa/dmaic-report.json`) |
+| **6. Adoption & Launch** | Manuals, guides, PDF, email drafts, claim gate | `scripts/launch-preflight.mjs --dir launch --spec specs/<id>` (gates comparative `%` claims on Stage 5 `IMPROVED` or `pilot — baseline pending`) |
+
+## Quick Commands
+
+```bash
+bash scripts/demo.sh                                                    # 30-second zero-credential tour
+python3 scripts/manuf-line.py specs/001-manuf-v2                        # check Stages 1..6
+python3 scripts/manuf-line.py . --only security                         # single-station polish mode
+python3 scripts/dmaic-check.py compare --pre ... --post ... --better lower --json --out specs/001-manuf-v2/.qa/dmaic-report.json
+node scripts/launch-preflight.mjs --dir launch --spec specs/001-manuf-v2
+```
+
+**Single-station polish aliases:** `prfaq · prd · zen · walk · screen-design · ui-ux · filtering · charts · reporting · plan · rigor · ponytail · arch · eng · security · ops · tests · qa · dmaic · launch · adoption`. Output contract: **`Keep · Fix (P0-P3) · Cut · Delight lift`**.
+
+
+=== WORKFLOW.md ===
+
+# The `manuf` Workflow — Plain-English Guide
+
+This guide explains the 6-stage `manuf` workflow for someone seeing it for the first time.
+
+## How It Works (The Assembly Line)
+
+Think of building software like a factory floor with six clear workstations. You do not run every station for a tiny typo fix. You pick the track that fits your job, then move left to right.
+
+```mermaid
+flowchart LR
+  S1["1. What & Why\n(PR/FAQ, PRD, Baseline, Plan)"] --> S2["2. How & Who\n(Cut Steps, Walk Roles, UX)"]
+  S2 --> S3["3. Build It\n(Rigor, Ponytail, Eng, Security)"]
+  S3 --> S4["4. Iterate & Field\n(Click-QA, Pilot, Hypercare)"]
+  S4 --> S5["5. DMAIC Proof\n(p-value, CI, Tail, SPC)"]
+  S5 --> S6["6. Adoption & Launch\n(Manuals, PDF, Email, Gate)"]
+  S5 -. "No shift or tail harm" .-> S1
+```
+
+| Stage | Plain Question It Answers | Main Output | Script Check |
+|---|---|---|---|
+| **1. What & Why** | What problem are we solving, for whom, and what is the baseline today? | `prd.md`, `pr-faq.md`, `plan.md`, `.rigor.md` | `manuf-line.py` |
+| **2. How & Who** | Which steps can we delete or fold before anyone draws a screen? | `zen-flow/*/report.json`, `walk/counts.json`, `design/` | `cut.py` |
+| **3. Build It** | How do we build cleanly, simply, safely, and securely? | `manifest.json`, `.rigor.md`, code + tests | `manuf-line.py --only security` |
+| **4. Iterate & Field** | Does every role, button, error, and dark/light screen actually work? | `.qa/qa-walk-report.json` | `qa-walk-runner.mjs` |
+| **5. DMAIC Proof** | Did the outcome metric actually shift beyond random noise? | `.qa/dmaic-report.json`, `.qa/spc-report.json` | `dmaic-check.py` |
+| **6. Adoption & Launch** | Can a new user adopt it cleanly, and are all launch claims honest? | `launch/` pack + PDF + `DRAFT` email | `launch-preflight.mjs` |
+
+## Why Use It
+
+- **Cuts bloat before code exists:** `cut.py` forces `TRIM`, `FOLD`, or `RESHAPE` before design starts.
+- **Catches real defects, not mock happiness:** `qa-walk-runner.mjs` tests negative role access, broken assets, blank installs, and dark/light parity.
+- **Stops unproved hype:** `dmaic-check.py` checks effect size, confidence intervals, P90 tail regressions, counter-metrics, and autocorrelation. `launch-preflight.mjs` blocks comparative `%` marketing claims unless Stage 5 passed (`IMPROVED`) or the sentence explicitly says `pilot — baseline pending`.
+- **Works for one quick intervention too:** Run `python3 scripts/manuf-line.py . --only security` (or `charts`, `filtering`, `ponytail`, `dmaic`, `qa`, `launch`) on an existing repo without rebuilding the whole pack.
+
+## Best Reason Not To Use It
+
+**Overhead on tiny or exploratory bets.** If you are testing a throwaway weekend prototype or fixing a two-line bug, six stages slow you down without earning their cost. Use `T0 Tiny` and ship directly.
+
+## Share It With Any Team or AI Agent
+
+1. **Human teams:** Clone the repo, run `./install.sh --target claude --with-deps` and `bash scripts/demo.sh`, and copy `templates/github-actions-manuf-consumer.yml` into your own project repo (pinning a commit SHA).
+2. **AI coding agents:** Point Claude Code, Codex, Cursor, or Gemini CLI at `SKILL.md` and `AGENTS.md`. The agent loads only the station manual it needs instead of stuffing every rule into context at once.
+3. **Zero lock-in:** All core scripts use Python 3 standard library and built-in Node.js APIs. No cloud account, database, or API key is required.
+
+
+=== docs/PRD.md ===
+
+# PRD — `manuf` Portable 6-Stage Product Assembly Line
+
+Track: T4
+Locked: 2026-12-26 by Maintainer
+
+## 1. Problem & Evidence
+
+Teams and AI coding agents repeatedly hit four failure modes when shipping software:
+1. Features grow mid-build because nobody cuts excess steps before drawing screens.
+2. Engineering skips simple stdlib solutions, locks no plan checklist, or misses security and migration safeguards.
+3. Quality checks rely on mocked tests or prose summaries instead of click-by-click verification.
+4. Launches broadcast bold percentage improvements without a pre-registered baseline, confidence interval, or tail-risk check.
+
+## 2. Opportunity & Solution
+
+`manuf` provides one lean conductor (`SKILL.md` + `scripts/manuf-line.py`), 14 concise craft manuals (`references/`), zero-dependency CLI gates (`cut.py`, `manuf-line.py`, `dmaic-check.py`, `launch-preflight.mjs`, `qa-walk-runner.mjs`), and a drop-in GitHub Actions workflow (`.github/workflows/manuf-gates.yml`).
+
+- **Tool vs System:** `manuf` is a stateless **Tool** (repo-local files + deterministic CLI scripts; no central server or database).
+- **Non-Goals:** No SaaS dashboard, no cloud billing, no proprietary LLM SDK lock-in, no autonomous public publishing.
+
+## 3. Outcomes, Guardrails & Budgets
+
+- **Primary Outcome:** Reduce unverified or reworked product releases (baseline: pending adopter telemetry; target: lower walk-round churn and fewer escaped defects at `n >= 20` independent ships per arm — `pilot — baseline pending`).
+- **Counter-Metric:** Do not slow down `T0`/`T1` small changes or increase gate-bypass overrides.
+- **Latency & Dependency Budget:** Core self-tests complete in `< 20 s` on a standard laptop using only Python 3 stdlib and built-in Node.js 20+ APIs.
+
+## 4. Six One-Way-Door Decisions (Tool Scope)
+
+1. **File layout:** `specs/<id>/`, `references/`, `scripts/`, `launch/`.
+2. **State/report contracts:** JSON schemas for `report.json`, `qa-walk-report.json`, `.qa/dmaic-report.json`, `.qa/spc-report.json`, and `preflight-report.json`.
+3. **Zero runtime deps:** pure Python stdlib + Node built-ins (no `scipy`, `numpy`, or `npm` packages).
+4. **Epistemic rule:** `n_pre >= 20` and `n_post >= 20` independent observations required for `IMPROVED`; otherwise `INSUFFICIENT_BASELINE`.
+5. **Security boundary:** zero `shell=True`, strict finite-number parsing, draft-only email output (`X-Status: DRAFT`).
+6. **License:** MIT (`LICENSE`).
+
+
+=== docs/PR-FAQ.md ===
+
+# PR/FAQ — `manuf` v2.0 Open-Source Workflow
+
+**Status:** Open-source release candidate (pilot — baseline pending)
+
+## Press Release
+
+**Headline:** `manuf` Brings a Portable 6-Stage Product Assembly Line to Any Engineering Team or AI Coding Agent
+
+**Summary:** Engineers can now drop one zero-dependency toolkit into any Git repository to guide ideas from Working Backwards PR/FAQ and step-cutting through Rigor planning, Ponytail simplicity, OWASP/DPDP security checklists, click-by-click QA, statistical DMAIC proof, and gated launch packs.
+
+Today, product workflows are scattered across slide decks, ad-hoc PR templates, and giant prompt files that agents skim and ignore. Teams discover excess screens after coding starts, pass mock-heavy unit tests while live dark mode breaks, and share launch emails claiming improvement without measuring variance or tail risk.
+
+`manuf` replaces one monolithic checklist with six focused stages, 14 concise station manuals, and runnable CLI gates that fail loudly on missing baselines, non-finite inputs, unproved marketing claims, or drifted docs. Every script runs locally with zero credentials, zero cloud accounts, and zero third-party packages.
+
+**Getting Started:** Clone the repository and run `bash scripts/demo.sh` to execute all self-tests and sample checks in under one minute. Copy `templates/github-actions-manuf-consumer.yml` into your project (pinning a release commit) to enforce gates on every pull request.
+
+## Customer FAQ
+
+**Q: Who is `manuf` built for?**
+A: Solo builders, product engineers, and small teams using AI coding agents (Claude Code, Codex, Cursor, Gemini CLI) who want repeatable craft without enterprise bureaucracy.
+
+**Q: When should I skip it?**
+A: Skip Stages 1–6 for 1–2 file typos, docs-only edits, or throwaway afternoon prototypes (`T0 Tiny`).
+
+**Q: Does it prove my product improved?**
+A: `scripts/dmaic-check.py` compares pre and post observations (`n >= 20` per arm) using Welch's t-test, paired t / Wilcoxon signed-rank, Mann-Whitney U, exact Fisher's test, bootstrap 95% confidence intervals, P90 tail checks, counter-metrics, and advisory autocorrelation flags. Until `n >= 20` independent units exist, it reports `INSUFFICIENT_BASELINE`.
+
+## Internal FAQ & Promise Mapping
+
+| Promise | `qa-walk` Step ID / Automated Proof |
+|---|---|
+| Zero-dependency self-tests pass locally | `scripts/demo.sh` (`step-demo-run`) |
+| Blocks unproved comparative `%` launch claims | `scripts/launch-preflight.mjs` (`h1..h9b`) |
+| Rejects `NaN`/`Inf`, regressions, and noisy P90 blind spots | `scripts/dmaic-check.py --self-test` (`11` groups) |
+| Compresses bloated flows before screen design | `scripts/cut.py --self-test` + `adopt-manuf/report.json` |
+| Statistical lift on adopter projects | `coming` (`pilot — baseline pending`, `n >= 20` ships required) |
+
+## Appendix 1 — Tenets
+
+1. Cut before designing (unless you know better).
+2. Point to specialist manuals; never squash every craft into one wall of text.
+3. Require executable proof over prose promises.
+4. Keep small edits fast (`T0`/`T1` skip ceremony).
+5. Label pending baselines honestly; never ship unproved hero numbers.
+
+
+=== docs/HLD.md ===
+
+# High-Level Design — `manuf` Portable Workflow
+
+## Architecture
+
+```mermaid
+flowchart TD
+  User["Engineer or AI Coding Agent"] --> Entry["SKILL.md + WORKFLOW.md"]
+  Entry --> Line["scripts/manuf-line.py\n(Track T0..T4 + --only polish)"]
+  Line --> S1["Stage 1: prd.md / pr-faq.md / plan.md / .rigor.md"]
+  Line --> S2["Stage 2: scripts/cut.py + walk + UX manuals"]
+  Line --> S3["Stage 3: Ponytail + Eng/Ops + Security manuals"]
+  Line --> S4["Stage 4: scripts/qa-walk-runner.mjs"]
+  Line --> S5["Stage 5: scripts/dmaic-check.py"]
+  Line --> S6["Stage 6: scripts/launch-preflight.mjs"]
+  S5 -- "verdict === IMPROVED (n>=20)" --> S6
+  S5 -- "no shift / conflict" --> S1
+```
+
+## Key Design Decisions & Rejected Alternatives
+
+- **One lean conductor + 14 station manuals (chosen):** Keeps context small and lets experts upgrade one station independently.
+- **Single giant prompt file (rejected):** Agents skim past middle rules and lose nuance across contradictory goals (`add edge cases` vs `cut steps`).
+- **Third-party Python stats packages (rejected):** Adding `scipy`/`numpy` breaks 5-minute zero-setup cloning; `dmaic-check.py` uses pure Python stdlib verified against analytical and `scipy` reference cases.
+- **Prose-only launch claim policy (rejected):** Policies decay under release pressure; `launch-preflight.mjs` enforces `stage5-claim-gate` mechanically.
+
+
+=== docs/LLD.md ===
+
+# Low-Level Design — Modules, Contracts & Runbook
+
+## Module Map
+
+| File | Responsibility | Dependencies |
+|---|---|---|
+| `scripts/manuf-line.py` | Evaluates Stages 1–6 and `--only <station>` polish checks | Python 3 stdlib |
+| `scripts/dmaic-check.py` | `compare`, `proportions`, `power`, and `spc` statistical checks | Python 3 stdlib |
+| `scripts/cut.py` | Shortest-path flow cutter emitting `TRIM` / `FOLD` / `RESHAPE` | Python 3 stdlib |
+| `scripts/qa-walk-init.py` | Scaffolds declarative `.qa/qa-manifest.json` and hooks | Python 3 stdlib |
+| `scripts/qa-walk-runner.mjs` | Runs click-QA manifest and writes `product_tree`-bound report | Node.js 20+ built-ins |
+| `scripts/launch-preflight.mjs` | Verifies launch hygiene, URL rules, SHA drift, drafts, and Stage 5 claim gate | Node.js 20+ built-ins |
+| `scripts/demo.sh` | Runs all self-tests and dogfood checks offline | POSIX bash |
+
+## Environment Contract (`.env.example`)
+
+All variables are optional. Core scripts run with zero `.env` file present:
+- `MANUF_HOME` (default `~/.local/share/manuf` — isolated Playwright tools & backups)
+- `TRACE_APPROVER` (default `Owner` — accepted approver name for `trace-check.py` drops)
+- Optional overrides: `MANUF_WALKMAP`, `MANUF_WALK_CHECK`, `MANUF_PACK_VALIDATE`, `MANUF_QA_STAMP`, `MANUF_RIGOR_GATE`, `MANUF_RIGOR_RUN`, `RIGOR_REVIEW_QUESTIONS`.
+
+## Operational Runbook
+
+- **Run full verification:** `PYTHONDONTWRITEBYTECODE=1 bash scripts/demo.sh`
+- **Add a new workstation manual:** Add `references/station-<name>.md` (`<= 130` lines, ends with `## DO-CONFIRM Checks`), register it in `REQUIRED_STATION_REFS` and `STATION_ALIASES` inside `scripts/manuf-line.py`, and run `python3 scripts/manuf-line.py --self-test`.
+- **Rollback a bad workflow change:** `git revert <commit>` and re-run `.github/workflows/manuf-gates.yml`.
+
+
+=== docs/RESEARCH-2026.md ===
+
+# Standards & Research Synthesis (`docs/RESEARCH-2026.md`)
+
+`manuf` grounds each stage in established software engineering, security, operations, and statistical standards:
+
+1. **Product Framing & Discovery:** Working Backwards PR/FAQ, Mom Test past-behavior evidence, Opportunity Solution Trees, four product risks (Value, Usability, Feasibility, Viability), Essential Modeling, and FRAM background stop rules.
+2. **UI/UX & Accessibility:** OOUX/ORCA object modeling, five inline UI Stack states (Ideal, Empty, Partial, Loading, Error), Cognitive Walkthrough, and WCAG 2.2 AA (`2.4.3`, `2.4.11–13`, `2.5.5`/`2.5.7`/`2.5.8`, `4.1.3`, `1.4.3`/`1.4.11`).
+3. **Architecture & Efficiency:** Deep modules and "design it twice" (Ousterhout), DDIA reliability/consistency tradeoffs, DORA four metrics, and the 7-rung Ponytail simplicity ladder (YAGNI, reuse, stdlib, native platform, installed dep, one line, minimum code).
+4. **Security & Privacy:** OWASP ASVS 5.0 (`L1–L3`; `V3`, `V4`, `V8`, `V9`, `V10`, `V16`), OWASP Top 10:2025 (`A01`–`A10`), NIST SSDF `PW.1.1`/`PW.1.2` lightweight STRIDE PR checklists, PostgreSQL `BYPASSRLS` backup and covert-channel caveats, and India DPDP Act & Rules 2025 + CERT-In timelines (with legal-counsel caveat).
+5. **Zero-Downtime Operations:** Six-step PostgreSQL expand-contract (`SET LOCAL lock_timeout`, `CREATE INDEX CONCURRENTLY` with `INVALID` cleanup, `NOT VALID` + `VALIDATE CONSTRAINT`, shadow reads), Google SRE Four Golden Signals, and multi-window multi-burn-rate SLO alerting.
+6. **Statistical Proof & Process Control:** ASA 6 Principles on p-values, *Statistics Done Wrong* guards (power, peeking, p-hacking, pseudoreplication), Factory Physics (Little's Law, Kingman's `VUT`, Practical Worst Case, Curve Shift Test), and SPC rules (median `± 3*(MMR/0.954)`, Laney `p'/u'`, Rule-1 `ARL_0`, `max(0.2, 1.96/sqrt(n))` advisory autocorrelation flag).
+7. **AI Discovery Standards:** `README.md`, `AI-README.md`, `llms.txt` / `llms-full.txt`, Schema.org `ai-manifest.json`, `.well-known/agent.json`, and `AGENTS.md`.
+
+**GitHub discovery topics:** `ai-agents`, `product-engineering`, `software-workflow`, `dmaic`, `six-sigma`, `spc`, `owasp`, `asvs`, `qa-automation`, `rigor`, `yagni`, `pr-faq`, `claude-code`, `github-actions`, `zero-dependencies`.
+

@@ -1,0 +1,14 @@
+# manuf
+
+> Zero-dependency, 6-stage product assembly-line workflow and CLI gate runner for human teams and AI coding agents.
+
+- [Workflow Guide](WORKFLOW.md): Plain-English 6-stage overview and adoption steps.
+- [Agent Skill Entry](SKILL.md): Track matrix, stage router, and single-station polish aliases.
+- [AI README](AI-README.md): Machine-readable capabilities and adaptation playbook.
+- [PRD](docs/PRD.md): Product requirements, tracks, and non-goals.
+- [PR/FAQ](docs/PR-FAQ.md): Working Backwards release announcement and FAQs.
+- [HLD](docs/HLD.md): Mermaid architecture diagram and rejected alternatives.
+- [LLD](docs/LLD.md): Module map, `.env` contract, and runbook.
+- [Research Synthesis](docs/RESEARCH-2026.md): Standards backing each station (ASVS 5.0, Top 10:2025, STRIDE, ASA, SPC, DPDP).
+- [Full Corpus](llms-full.txt): Single-file concatenated markdown corpus for AI ingestion.
+- [Self-Dogfood Proof Ledger](specs/001-manuf-v2/baseline-and-proof.md): Honest pre-adoption baseline (`PENDING`).

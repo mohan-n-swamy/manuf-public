@@ -1,0 +1,33 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; font-weight: 400 800; font-style: normal; font-display: block; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: block; src: url("assets/fonts/lora-latin.woff2") format("woff2"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #111519; }
+    #s01-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s01-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,16,20,0.86) 0%, rgba(13,16,20,0.52) 44%, rgba(13,16,20,0.08) 72%); }
+    #s01-copy { position: absolute; left: 108px; bottom: 132px; width: 820px; z-index: 10; }
+    #s01-eye { font-family: "Lora", serif; font-size: 30px; color: #e8b796; letter-spacing: 0.04em; margin-bottom: 18px; opacity: 0; }
+    #s01-h { font-family: "Fraunces", serif; font-weight: 700; font-size: 104px; line-height: 1.04; color: #f6efe4; letter-spacing: -0.025em; opacity: 0; }
+    #s01-s { font-family: "Lora", serif; font-size: 38px; line-height: 1.32; color: #d5cfc4; margin-top: 24px; max-width: 680px; opacity: 0; }
+    #s01-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #d95a2b; margin-right: 14px; vertical-align: middle; }
+  </style>
+  <div id="root" data-composition-id="s01-open" data-width="1920" data-height="1080">
+    <img id="s01-bg" src="assets/illo/s01-open-desk.jpg" alt="" data-layout-ignore />
+    <div id="s01-scrim" data-layout-ignore></div>
+    <div id="s01-copy">
+      <div id="s01-eye"><span id="s01-dot"></span>Open-Source Workflow · MIT</div>
+      <div id="s01-h">Still shipping<br />on vibes?</div>
+      <div id="s01-s">Every serious build hits the same three traps.</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s01-bg', { scale: 1.0 }, { scale: 1.045, duration: 6.5, ease: 'none' }, 0);
+    tl.fromTo('#s01-eye', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.25);
+    tl.fromTo('#s01-h', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' }, 0.5);
+    tl.fromTo('#s01-s', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 3.0);
+    window.__timelines["s01-open"] = tl;
+  </script>
+</template>

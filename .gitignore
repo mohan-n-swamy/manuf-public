@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+._*
+.env
+.env.local
+.env.production
+.rigor.receipt.tsv
+.rigor.signoffs.tsv
+.launch/preflight-report.json
+launch/preflight-report.json
+node_modules/
+.hyperframes/
+launch/video/assets/audio/*.wav
+launch/video/assets/audio/*.mp3
+launch/video/manuf-launch.mp4

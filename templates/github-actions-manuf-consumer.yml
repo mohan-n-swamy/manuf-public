@@ -1,0 +1,44 @@
+# Copy this file to `.github/workflows/manuf.yml` in YOUR repository.
+# Replace `<PINNED_SHA_OR_TAG>` with a verified release commit of manuf-public
+# and replace `specs/001-my-feature` with your feature spec directory.
+name: manuf-consumer-gates
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  manuf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository
+        uses: actions/checkout@v4
+        with:
+          path: app
+
+      - name: Checkout pinned manuf toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: mohan-n-swamy/manuf-public
+          ref: <PINNED_SHA_OR_TAG>
+          path: manuf-toolkit
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Stage 1..6 gates on your spec
+        working-directory: app
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 ../manuf-toolkit/scripts/manuf-line.py specs/001-my-feature --repo .
+          # Single-station polish example (non-blocking):
+          # python3 ../manuf-toolkit/scripts/manuf-line.py . --only security
+          # Launch pack claim-gate (if your repo ships launch/):
+          # if [ -d launch ]; then node ../manuf-toolkit/scripts/launch-preflight.mjs --dir launch --spec specs/001-my-feature; fi

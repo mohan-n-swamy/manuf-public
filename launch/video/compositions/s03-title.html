@@ -1,0 +1,31 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; font-weight: 400 800; font-style: normal; font-display: block; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: block; src: url("assets/fonts/lora-latin.woff2") format("woff2"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0d0b0a; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #s03-mark { width: 220px; height: auto; margin-bottom: 34px; opacity: 0; }
+    #s03-title { font-family: "Fraunces", serif; font-weight: 800; font-size: 168px; line-height: 1.0; color: #f6efe4; letter-spacing: -0.035em; opacity: 0; }
+    #s03-title span { color: #d95a2b; }
+    #s03-rule { width: 140px; height: 5px; background: #d95a2b; margin: 34px 0; transform-origin: center; }
+    #s03-sub { font-family: "Lora", serif; font-size: 42px; color: #d4ccc0; opacity: 0; }
+    #s03-meta { font-family: "Lora", serif; font-style: italic; font-size: 28px; color: #9c9387; margin-top: 22px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s03-title" data-width="1920" data-height="1080">
+    <img id="s03-mark" src="assets/brand/manuf-mark.svg" alt="" />
+    <div id="s03-title">manuf <span>v2.0</span></div>
+    <div id="s03-rule"></div>
+    <div id="s03-sub">One 6-stage product assembly line.</div>
+    <div id="s03-meta">Zero runtime dependencies · Python stdlib &amp; Node 20+</div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s03-mark', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.05);
+    tl.fromTo('#s03-title', { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1.0, duration: 0.45, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#s03-rule', { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: 'power3.out' }, 0.35);
+    tl.fromTo('#s03-sub', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.7);
+    tl.fromTo('#s03-meta', { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 1.25);
+    window.__timelines["s03-title"] = tl;
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; font-weight: 400 800; font-style: normal; font-display: block; src: url("assets/fonts/fraunces-latin.woff2") format("woff2"); }
+    @font-face { font-family: "Lora"; font-weight: 400 700; font-style: normal; font-display: block; src: url("assets/fonts/lora-latin.woff2") format("woff2"); }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #fbf3e4; }
+    #s02-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s02-copy { position: absolute; left: 1040px; top: 158px; width: 760px; z-index: 10; }
+    .s02-block { margin-bottom: 64px; opacity: 0; }
+    .s02-num { font-family: "Lora", serif; font-size: 28px; font-weight: 600; color: #d95a2b; letter-spacing: 0.06em; margin-bottom: 6px; text-transform: uppercase; }
+    .s02-big { font-family: "Fraunces", serif; font-size: 86px; font-weight: 700; line-height: 1.04; color: #1a1715; letter-spacing: -0.025em; }
+    .s02-sub { font-family: "Lora", serif; font-size: 30px; color: #4e463e; margin-top: 8px; }
+    #s02-tag { position: absolute; left: 84px; bottom: 68px; z-index: 20; background: #141210; color: #faf5ea; display: flex; align-items: center; gap: 16px; padding: 14px 28px; opacity: 0; }
+    #s02-dot { width: 12px; height: 12px; border-radius: 50%; background: #d95a2b; }
+    #s02-tag-m { font-family: "Fraunces", serif; font-weight: 700; font-size: 30px; }
+    #s02-tag-sep { width: 1.5px; height: 26px; background: rgba(250,245,234,0.35); }
+    #s02-tag-t { font-family: "Lora", serif; font-size: 28px; color: #e8e1d5; }
+  </style>
+  <div id="root" data-composition-id="s02-problem" data-width="1920" data-height="1080">
+    <img id="s02-bg" src="assets/illo/s02-paper-chaos.jpg" alt="" data-layout-ignore />
+    <div id="s02-copy">
+      <div id="s02-b1" class="s02-block">
+        <div class="s02-num">Trap 01</div>
+        <div class="s02-big">Specs bloat.</div>
+        <div class="s02-sub">Checklists grow while the real problem blurs.</div>
+      </div>
+      <div id="s02-b2" class="s02-block">
+        <div class="s02-num">Trap 02</div>
+        <div class="s02-big">Steps pile up.</div>
+        <div class="s02-sub">Screens get drawn before extra clicks are cut.</div>
+      </div>
+      <div id="s02-b3" class="s02-block" style="margin-bottom:0;">
+        <div class="s02-num">Trap 03</div>
+        <div class="s02-big">Claims skip proof.</div>
+        <div class="s02-sub">Launch decks shout lifts before data exists.</div>
+      </div>
+    </div>
+    <div id="s02-tag">
+      <div id="s02-dot"></div>
+      <div id="s02-tag-m">Before manuf</div>
+      <div id="s02-tag-sep"></div>
+      <div id="s02-tag-t">Fragmented workflows</div>
+    </div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s02-bg', { scale: 1.0 }, { scale: 1.032, duration: 7.0, ease: 'none' }, 0);
+    tl.fromTo('#s02-tag', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, 0.15);
+    tl.fromTo('#s02-b1', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.35);
+    tl.fromTo('#s02-b2', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 2.3);
+    tl.fromTo('#s02-b3', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 4.2);
+    window.__timelines["s02-problem"] = tl;
+  </script>
+</template>
